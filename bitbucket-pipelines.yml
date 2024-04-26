@@ -1,0 +1,47 @@
+image: php:8.2-fpm
+
+pipelines:
+  branches:
+    main:
+    - step:
+        name: Test
+        script:
+          - apt-get update && apt-get install -qy git curl libmcrypt-dev postgresql-client libpq-dev libzip-dev
+          - psql -h 127.0.0.1 -p 5432 -U postgres -c "CREATE SCHEMA laravel AUTHORIZATION postgres;"
+          - docker-php-ext-install pdo_pgsql zip
+          - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+          - composer install
+          - ln -f -s .env.pipelines .env
+          - php artisan migrate
+          - php artisan serve &
+          - sleep 5
+          - ./vendor/bin/phpunit
+          - curl -vk http://localhost:8000
+        services:
+          - postgres
+    - step:
+        name: Package
+        script:
+          - apt-get update && apt-get install -qy git
+          - git archive --format=tar.gz --output=task-buddy.tar.gz HEAD
+        artifacts:
+          - task-buddy.tar.gz
+    - step:
+        name: Deploy
+        deployment: Test
+        script:
+          - pipe: atlassian/heroku-deploy:2.4.0
+            variables:
+              HEROKU_API_KEY: $HEROKU_API_KEY
+              HEROKU_APP_NAME: $HEROKU_APP_NAME
+              ZIP_FILE: task-buddy.tar.gz
+
+definitions:
+  services:
+    postgres:
+     image: postgres:13.3
+     environment:
+       POSTGRES_DB: postgres
+       POSTGRES_USER: postgres
+       POSTGRES_HOST_AUTH_METHOD: trust
+       DATABASE_URL: postgres://postgres@127.0.0.1:5432/postgres
