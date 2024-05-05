@@ -1,2 +1,2 @@
 web: heroku-php-apache2 public/
-release: php artisan migrate
+worker: php artisan migrate
