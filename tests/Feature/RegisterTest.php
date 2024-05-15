@@ -22,7 +22,7 @@ class RegisterTest extends TestCase
 
         $response = $this->post('/register', $userData);
 
-        $response->assertRedirect('/home');
+        $response->assertRedirect('/dashboard');
         $this->assertDatabaseHas('users', [
             'name' => 'Lala',
             'email' => 'lala@example.com',

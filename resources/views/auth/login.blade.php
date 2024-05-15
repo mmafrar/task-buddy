@@ -1,8 +1,24 @@
-@extends('layouts.app')
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-@section('content')
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <title>{{ config('app.name', 'Laravel') }}</title>
 
+    <!--Fontawesome CDN-->
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+
+    <!-- Scripts -->
+    @vite(['resources/sass/app.scss', 'resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body>
+
+<div id="app">
+<main class="py-4">
 <div class="container">
     <div class="d-flex justify-content-center h-100">
         <div class="card">
@@ -41,9 +57,9 @@
                         </span>
                         @enderror
                     </div>
-                    <div class="form-check align-items-center remember mb-3">
+                    <div class="form-check align-items-center remember" style="padding-bottom:0px !important;">
                         <input type="checkbox" name="remember" id="remember" class="form-check-input"
-                            {{ old('remember') ? 'checked' : '' }}>Remember Me
+                            {{ old('remember') ? 'checked' : '' }}> Remember Me
                       
                     </div>
                     <div class="form-group">
@@ -60,4 +76,7 @@
     </div>
 </div>
 
-@endsection
+</main>
+</div>
+</body>
+</html>

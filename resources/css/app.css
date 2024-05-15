@@ -2,7 +2,7 @@
 
 html,
 body {
-  background-image: url('../img/bg.jpg');
+  background-image: url('../images/bg.jpg');
   background-size: cover;
   background-repeat: no-repeat;
   height: 100%;
@@ -65,6 +65,9 @@ input:focus {
   height: 20px;
   margin-left: 15px;
   margin-right: 5px;
+  margin-top: 0;
+  margin-bottom: 0;
+  
 }
 
 .login_btn {
