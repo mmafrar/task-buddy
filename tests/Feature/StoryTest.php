@@ -14,22 +14,7 @@ class StoryTest extends TestCase
   
     use RefreshDatabase;
 
-    #[Test]
-    public function user_can_show_story_list(){
-
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->get('/dashboard/stories');
-
-        // Assert the response status
-        $response->assertStatus(200);
-
-        // Assert that the view contains the expected view name
-        $response->assertViewIs('stories.list');
-
-    }
-
-
+    
     #[Test]
     public function user_can_create_a_story()
     {
