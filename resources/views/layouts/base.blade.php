@@ -33,7 +33,7 @@
           <div class="collapse navbar-collapse scrollbar" id="navbarStandard">
             <ul class="navbar-nav" data-top-nav-dropdowns="data-top-nav-dropdowns">
               <li class="nav-item"><a class="nav-link text-primary fs-0" href="{{ route('list-stories') }}"  id="dashboards">Story</a></li>
-              <li class="nav-item"><a class="nav-link text-primary fs-0" href="#"  id="dashboards">Bug</a> </li>
+              <li class="nav-item"><a class="nav-link text-primary fs-0" href="{{ route('bugs.index') }}"  id="dashboards">Bug</a> </li>
             </ul>
           </div>
           <ul class="navbar-nav navbar-nav-icons ms-auto flex-row align-items-center">
