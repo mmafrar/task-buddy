@@ -26,8 +26,8 @@
                         <select class="form-control" name="priority" id="priority_id"
                             style="-webkit-appearance: menulist;" required >
                             <option value="" disabled selected>Select priority...</option>
-                            @foreach ($priorities as $key => $value)
-                            <option value="{{ $key }}">{{ $value }}</option>
+                            @foreach(App\Enums\Priority::values() as $name => $value)
+                            <option value="{{$name}}">{{$name}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -46,8 +46,8 @@
                         <select class="form-control" name="status" id="status_id"
                             style="-webkit-appearance: menulist;" required >
                             <option value="" disabled selected>Select status...</option>
-                            @foreach ($statuses as $key => $value)
-                            <option value="{{ $key }}">{{ $value }}</option>
+                            @foreach(App\Enums\Status::values() as $name => $value)
+                            <option value="{{$name}}">{{$name}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -69,7 +69,7 @@
                     </div>
                     <div class="col-12 d-flex justify-content-end">
                         <button class="btn btn-success mx-3" type="submit">Save </button>
-                        <a href="{{ route('list-stories') }}" class="btn btn-primary">Cancel</a>
+                        <a href="{{ route('stories.index') }}" class="btn btn-primary">Cancel</a>
                     </div>
                 </form>
             </div>

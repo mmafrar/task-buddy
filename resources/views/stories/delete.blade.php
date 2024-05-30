@@ -12,7 +12,7 @@
                         src="{{ Vite::asset('resources/images/delete.png') }}" alt="Email" width="100" />
                     <h4 class="mb-2" style="color:red">Are you sure to delete this ?</h4>
                     <p>Once you delete, you will lose your data permanently ! </p>
-                    <a class="btn btn-primary btn-sm mt-3" href="{{ route('list-stories') }}">
+                    <a class="btn btn-primary btn-sm mt-3" href="{{ route('stories.index') }}">
                         <span class="fas fa-chevron-left me-1" data-fa-transform="shrink-4 down-1">
                         </span>
                         Return to Story

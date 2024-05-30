@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Validator;
 use App\Models\User;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
+use App\Enums\Status;
+use App\Enums\Priority;
 
 class StoryTest extends TestCase
 {
@@ -24,16 +26,16 @@ class StoryTest extends TestCase
         $storyData = [
             'title' => 'I want to create account',
             'description' => 'Lorem Ipsum',
-            'status' => 'To do',
-            'priority' => 'Medium',
+            'status' => Status::TO_DO->value,
+            'priority' => Priority::MEDIUM->value,
         ];
 
         // Validate the data
         $validator = Validator::make($storyData, [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'status' => 'required|string|in:To do,In progress,Done',
-            'priority' => 'required|string|in:Low,Medium,High',
+            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
+            'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
         ]);
 
         // Assert that validation passes
@@ -50,16 +52,16 @@ class StoryTest extends TestCase
         $invalidData = [
             'title' => '', // Missing title
             'description' => 'Lorem Ipsum',
-            'status' => 'To do',
-            'priority' => 'Medium',
+            'status' => Status::TO_DO->value,
+            'priority' => Priority::MEDIUM->value,
         ];
 
         // Validate the data
         $validator = Validator::make($invalidData, [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'status' => 'required|string|in:To do,In progress,Done',
-            'priority' => 'required|string|in:Low,Medium,High',
+            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
+            'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
         ]);
 
         // Assert that validation fails

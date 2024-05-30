@@ -4,7 +4,7 @@
 
 <!-- new diagrams-->
 <div class="row g-3 mb-3">
-    <div class="col-xxl-6">
+    <div class="col-xxl-12">
         <div class="row g-0 h-100">
             <div class="col-12 mb-3">
                 <div class="card bg-light shadow-none">
@@ -13,8 +13,7 @@
                     <div class="card-header d-flex align-items-center z-1 p-2">
                         <img src="{{ Vite::asset('resources/images/taskbuddy3.png') }}" alt="" width="50" />
                         <div class="">
-                            <h4 class="mb-0 text-primary fw-bold">TaskBuddy<span class="text-info fw-medium"> Bug
-                                    Management System</span></h4>
+                            <h4 class="mb-0 text-primary fw-bold">TaskBuddy<span class="text-info fw-medium"> Task Management System</span></h4>
                         </div>
                     </div>
                 </div>

@@ -6,10 +6,11 @@
     <div class="col-lg-12 pe-lg-2">
         <div class="card mb-3">
             <div class="card-header">
-                <h5 class="mb-0">Update STORY</h5>
+                <h5 class="mb-0">Update Story</h5>
             </div>
             <div class="card-body bg-light">
                 <form class="row g-3" action="{{ url('dashboard/stories/'.$story->id) }}" method="POST">
+                    @csrf
                     <div class="col-lg-4">
                         <label class="form-label" for="title">Story Title</label>
                         <input class="form-control" placeholder="Enter story title..." id="title" type="text"
@@ -24,10 +25,9 @@
                         <label class="form-label" for="priority_id">Priority</label>
                         <select class="form-control" name="priority" id="priority_id"
                             style="-webkit-appearance: menulist;" required>
-                            <option value="" disabled selected>Select priority...</option>
-                            @foreach ($priorities as $key => $value)
-                            <option value="{{ $key }}" @if ($key==$story->priority) selected="selected" @endif>{{ $value
-                                }}</option>
+                            <option value="" disabled>Select priority...</option>
+                            @foreach(App\Enums\Priority::values() as $name => $value )
+                            <option value="{{ $name }}" @if ($name == $story->priority) selected="selected" @endif>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -35,10 +35,9 @@
                         <label class="form-label" for="assign_id">Assign To</label>
                         <select class="form-control" name="assignee" id="assign_id"
                             style="-webkit-appearance: menulist;" required>
-                            <option value="" disabled selected>Assign person...</option>
+                            <option value="" disabled>Assign person...</option>
                             @foreach ($users as $user)
-                            <option value="{{ $user->id }}" @if ($user->id == $story->assignee) selected="selected"
-                                @endif>{{ $user->name }}</option>
+                            <option value="{{ $user->id }}" @if ($user->id == $story->assignee) selected="selected" @endif>{{ $user->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -46,10 +45,9 @@
                         <label class="form-label" for="status">Story Status</label>
                         <select class="form-control" name="status" id="status_id"
                             style="-webkit-appearance: menulist;" required >
-                            <option value="" disabled selected>Select status...</option>
-                            @foreach ($statuses as $key => $value)
-                            <option value="{{ $key }}" @if ($key==$story->status) selected="selected" @endif>{{ $value
-                            }}</option>
+                            <option value="" disabled>Select status...</option>
+                            @foreach(App\Enums\Status::values() as $name => $value )
+                            <option value="{{ $name }}" @if ($name == $story->status) selected="selected" @endif>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -71,13 +69,12 @@
                             name="description" cols="30" rows="13" required>{{ $story->description }}</textarea>
                     </div>
                     <div class="col-12 d-flex justify-content-end">
-                        @csrf
                         @method('PUT')
                         <button class="btn btn-success mx-3" type="submit">Update</button>
+                        <a href="{{ route('stories.index') }}" class="btn btn-primary">Cancel</a>
+                    </div>
                 </form>
-                <a href="{{ route('list-stories') }}" class="btn btn-primary">Cancel</a>
             </div>
-            </form>
         </div>
     </div>
 </div>

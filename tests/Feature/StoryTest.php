@@ -8,6 +8,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
+use App\Enums\Status;
+use App\Enums\Priority;
 
 class StoryTest extends TestCase
 {
@@ -24,8 +26,8 @@ class StoryTest extends TestCase
         $storyData = [
             'title' => 'I want to create account',
             'description'=> 'Lorem Ipsum',
-            'status' => 'To do',
-            'priority' => 'Medium',
+            'status' => Status::TO_DO->value,
+            'priority' => Priority::MEDIUM->value,
         ];
 
         $response = $this->post('/dashboard/stories', $storyData); 
@@ -47,19 +49,19 @@ class StoryTest extends TestCase
         $story = Story::factory()->create([
             'title' => 'I want to manage the user account',
             'description' => 'Lorem Ipsum',
-            'status' => 'To do',
-            'priority' => 'Low',
+            'status' => Status::TO_DO->value,
+            'priority' => Priority::LOW->value,
         ]);
 
         // Act: Update the story
         $updatedData = [
             'title' => 'I want to manage the branch',
             'description' => 'Lorem Ipsum bla bla',
-            'status' => 'In progress',
-            'priority' => 'High',
+            'status' => Status::IN_PROGRESS->value,
+            'priority' => Priority::HIGH->value,
         ];
 
-        $response = $this->put("/dashboard/stories/{$story->id}", $updatedData);
+        $response = $this->put('/dashboard/stories/' . $story->id, $updatedData);
 
         // Assert: Check if the story was updated correctly
         $response->assertRedirect('dashboard/stories')
@@ -69,8 +71,8 @@ class StoryTest extends TestCase
             'id' => $story->id,
             'title' => 'I want to manage the branch',
             'description' => 'Lorem Ipsum bla bla',
-            'status' => 'In progress',
-            'priority' => 'High',
+            'status' => Status::IN_PROGRESS->value,
+            'priority' => Priority::HIGH->value,
         ]);
     }
 
@@ -85,12 +87,12 @@ class StoryTest extends TestCase
         $story = Story::factory()->create([
             'title' => 'I want to manage the user account',
             'description' => 'Lorem Ipsum',
-            'status' => 'To do',
-            'priority' => 'Low',
+            'status' => Status::TO_DO->value,
+            'priority' => Priority::LOW->value,
         ]);
 
         // Perform the delete request
-        $response = $this->delete("/dashboard/stories/{$story->id}");
+        $response = $this->delete('/dashboard/stories/' . $story->id);
 
         // Assert redirection and session message
         $response->assertRedirect('/dashboard/stories');
