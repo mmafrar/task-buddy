@@ -25,7 +25,7 @@ class BugRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
-            'label' => 'required|string|max:255',
+            'label' => 'nullable|string|max:100',
             'description' => 'required|string',
             'severity' => 'required|in:' . implode(',', array_keys(Severity::values())),
             'status' => 'required|in:' . implode(',', array_keys(Status::values())),

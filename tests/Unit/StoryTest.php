@@ -33,9 +33,12 @@ class StoryTest extends TestCase
         // Validate the data
         $validator = Validator::make($storyData, [
             'title' => 'required|string|max:255',
+            'label' => 'nullable|string|max:100',
             'description' => 'required|string',
-            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
             'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
+            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
+            'points' => 'nullable|integer|default:0',
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         // Assert that validation passes
@@ -59,9 +62,12 @@ class StoryTest extends TestCase
         // Validate the data
         $validator = Validator::make($invalidData, [
             'title' => 'required|string|max:255',
+            'label' => 'nullable|string|max:100',
             'description' => 'required|string',
-            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
             'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
+            'status' => 'required|in:' . implode(',', array_keys(Status::values())),
+            'points' => 'nullable|integer|default:0',
+            'user_id' => 'nullable|exists:users,id',
         ]);
 
         // Assert that validation fails

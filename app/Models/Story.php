@@ -12,18 +12,18 @@ class Story extends Model
     use HasFactory;
 
     protected $casts = [
-        'status' => Status::class,
         'priority' => Priority::class,
+        'status' => Status::class,
     ];
 
     protected $fillable = [
         'title',
         'label',
+        'description',
         'priority',
         'status',
-        'assignee',
         'points',
-        'description',
+        'user_id',
     ];
 
 }

@@ -3,6 +3,9 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use App\Enums\Priority;
+use App\Enums\Status;
+use App\Models\User;
 
 return new class extends Migration
 {
@@ -14,13 +17,12 @@ return new class extends Migration
         Schema::create('stories', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('label')->nullable();
-            $table->string('status')->nullable();
-            $table->string('priority');
-            $table->string('assignee')->nullable();
+            $table->string('label', 100)->nullable();
+            $table->text('description');
+            $table->string('priority')->default(Priority::MEDIUM->value);
+            $table->string('status')->default(Status::TO_DO->value);
             $table->integer('points')->default(0);
-            $table->text('description')->nullable();
-            $table->rememberToken();
+            $table->foreignIdFor(User::class)->nullable();
             $table->timestamps();
         });
     }

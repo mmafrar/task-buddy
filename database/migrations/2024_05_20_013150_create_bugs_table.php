@@ -18,7 +18,7 @@ return new class extends Migration
         Schema::create('bugs', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->text('label');
+            $table->string('label', 100)->nullable();
             $table->text('description');
             $table->string('severity')->default(Severity::MEDIUM->value);
             $table->string('status')->default(Status::TO_DO->value);

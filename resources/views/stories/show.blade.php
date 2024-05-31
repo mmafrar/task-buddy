@@ -26,7 +26,7 @@
                 </div>
                 <div class="col-lg-8 offset-2">
                     <label class="form-label" for="assign_id">Assign To</label>
-                    <input class="form-control" disabled value="{{ $story->assignee }}" id="label" name="label"
+                    <input class="form-control" disabled value="{{ $story->user_id }}" id="label" name="label"
                         type="text" required />
                 </div>
                 <div class="col-lg-8 offset-2">

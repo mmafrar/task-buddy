@@ -56,17 +56,17 @@
                         <tbody class="list" id="table-ticket-body">
                             @foreach($stories as $story)
                             <tr>
-                                <td class="align-middle client white-space-nowrap pe-3 pe-xxl-4 ps-2">
-                                    <div class="d-flex align-items-center gap-2 position-relative">
-                                        <div class="avatar avatar-xl">
-                                            <div class="avatar-name rounded-circle">
-                                                <span>{{ $story->assignee[0] }}</span>
+                            <td class="align-middle client white-space-nowrap pe-3 pe-xxl-4 ps-2">
+                                <div class="d-flex align-items-center gap-2 position-relative">
+                                    @foreach ($users as $user)
+                                        @if ($user->id == $story->user_id)
+                                            <div class="avatar avatar-xl">
+                                                <div class="avatar-name rounded-circle"><span>{{ $user->id }}</span></div>
                                             </div>
-                                        </div>
-                                        @foreach ($users as $user)
-                                        @if ($user->id == $story->assignee) <h6 class="mb-0">{{ $user->name }}</h6> @endif
-                                        @endforeach
-                                    </div>
+                                            <h6 class="mb-0">{{ $user->name }}</h6>
+                                        @endif
+                                    @endforeach
+                                </div>
                                 </td>
                                 <td class="align-middle subject py-2 pe-4">{{ $story->title }}</td>
                                 <td class="align-middle status fs-0 pe-4">

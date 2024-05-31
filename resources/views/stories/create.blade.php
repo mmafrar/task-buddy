@@ -33,7 +33,7 @@
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="assign_id">Assign To</label>
-                        <select class="form-control" name="assignee" id="assign_id"
+                        <select class="form-control" name="user_id" id="assign_id"
                             style="-webkit-appearance: menulist;" required >
                             <option value="" disabled selected>Assign person...</option>
                             @foreach ($users as $user)

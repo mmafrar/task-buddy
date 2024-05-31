@@ -25,10 +25,12 @@ class StoryRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:255',
+            'label' => 'nullable|string|max:100',
+            'description' => 'required|string',
             'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
             'status' => 'required|in:' . implode(',', array_keys(Status::values())),
-            'assignee' => 'nullable|exists:users,id',
-            'description' => 'required|string',
+            'points' => 'nullable|integer|default:0',
+            'user_id' => 'nullable|exists:users,id',
         ];
     }
 }

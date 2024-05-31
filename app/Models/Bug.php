@@ -12,8 +12,8 @@ class Bug extends Model
     use HasFactory;
 
     protected $casts = [
-        'status' => Status::class,
         'severity' => Severity::class,
+        'status' => Status::class,
     ];
 
     protected $fillable = [

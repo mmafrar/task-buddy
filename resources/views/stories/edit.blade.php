@@ -27,17 +27,17 @@
                             style="-webkit-appearance: menulist;" required>
                             <option value="" disabled>Select priority...</option>
                             @foreach(App\Enums\Priority::values() as $name => $value )
-                            <option value="{{ $name }}" @if ($name == $story->priority) selected="selected" @endif>{{ $name }}</option>
+                            <option value="{{ $name }}" @if ($name == $story->priority->value) selected="selected" @endif>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="assign_id">Assign To</label>
-                        <select class="form-control" name="assignee" id="assign_id"
+                        <select class="form-control" name="user_id" id="assign_id"
                             style="-webkit-appearance: menulist;" required>
                             <option value="" disabled>Assign person...</option>
                             @foreach ($users as $user)
-                            <option value="{{ $user->id }}" @if ($user->id == $story->assignee) selected="selected" @endif>{{ $user->name }}</option>
+                            <option value="{{ $user->id }}" @if ($user->id == $story->user_id) selected="selected" @endif>{{ $user->name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -47,7 +47,7 @@
                             style="-webkit-appearance: menulist;" required >
                             <option value="" disabled>Select status...</option>
                             @foreach(App\Enums\Status::values() as $name => $value )
-                            <option value="{{ $name }}" @if ($name == $story->status) selected="selected" @endif>{{ $name }}</option>
+                            <option value="{{ $name }}" @if ($name == $story->status->value) selected="selected" @endif>{{ $name }}</option>
                             @endforeach
                         </select>
                     </div>
