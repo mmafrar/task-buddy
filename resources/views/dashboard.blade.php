@@ -27,8 +27,8 @@
                                     <div class="col-6"><img class="mt-1"
                                             src="{{ Vite::asset('resources/images/hold-tickets.png') }}" alt=""
                                             width="39" />
-                                        <h2 class="mt-2 mb-1 text-700 fw-normal">25</h2>
-                                        <h6 class="mb-0">On Hold Bug</h6>
+                                        <h2 class="mt-2 mb-1 text-700 fw-normal">{{ $open_stories }}</h2>
+                                        <h6 class="mb-0">Open Stories</h6>
                                     </div>
                                     <div class="col-6 d-flex align-items-center px-0">
                                         <div class="h-50 w-100"
@@ -42,8 +42,8 @@
                                     <div class="col-6"><img class="mt-1"
                                             src="{{ Vite::asset('resources/images/open-tickets.png') }}" alt=""
                                             width="39" />
-                                        <h2 class="mt-2 mb-1 text-700 fw-normal">05</h2>
-                                        <h6 class="mb-0">Open Bug</h6>
+                                        <h2 class="mt-2 mb-1 text-700 fw-normal">{{ $open_bugs }}</h2>
+                                        <h6 class="mb-0">Open Bugs</h6>
                                     </div>
                                     <div class="col-6 d-flex align-items-center px-0">
                                         <div class="h-50 w-100"
@@ -58,8 +58,8 @@
                                     <div class="col-6"><img class="mt-1"
                                             src="{{ Vite::asset('resources/images/due-tickets.png') }}" alt=""
                                             width="39" />
-                                        <h2 class="mt-2 mb-1 text-700 fw-normal">02</h2>
-                                        <h6 class="mb-0">Due Bugs Today</h6>
+                                        <h2 class="mt-2 mb-1 text-700 fw-normal">{{ $completed_stories }}</h2>
+                                        <h6 class="mb-0">Completed Stories</h6>
                                     </div>
                                     <div class="col-6 d-flex align-items-center px-0">
                                         <div class="h-50 w-100"
@@ -73,8 +73,8 @@
                                     <div class="col-6"><img class="mt-1"
                                             src="{{ Vite::asset('resources/images/unassigned.png') }}" alt=""
                                             width="39" />
-                                        <h2 class="mt-2 mb-1 text-700 fw-normal">03</h2>
-                                        <h6 class="mb-0">Unassigned</h6>
+                                        <h2 class="mt-2 mb-1 text-700 fw-normal">{{ $completed_bugs }}</h2>
+                                        <h6 class="mb-0">Completed Bugs</h6>
                                     </div>
                                     <div class="col-6 d-flex align-items-center px-0">
                                         <div class="h-50 w-100"

@@ -37,7 +37,7 @@ class StoryTest extends TestCase
             'description' => 'required|string',
             'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
             'status' => 'required|in:' . implode(',', array_keys(Status::values())),
-            'points' => 'nullable|integer|default:0',
+            'points' => 'nullable|integer',
             'user_id' => 'nullable|exists:users,id',
         ]);
 
@@ -66,7 +66,7 @@ class StoryTest extends TestCase
             'description' => 'required|string',
             'priority' => 'required|in:' . implode(',', array_keys(Priority::values())),
             'status' => 'required|in:' . implode(',', array_keys(Status::values())),
-            'points' => 'nullable|integer|default:0',
+            'points' => 'nullable|integer',
             'user_id' => 'nullable|exists:users,id',
         ]);
 
